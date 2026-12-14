@@ -25,22 +25,22 @@
    | `REGGIE_LOG`  | **必须** | reggie 的 app.log 完整路径。没有默认值，不设会直接报错 |
    | `REGGIE_BASE` | 可选     | 后端地址，默认 `http://localhost:8080`                 |
 
-   REGGIE_LOG → 需set本机的app.log 的完整路径
-   REGGIE_BASE → 默认 http://localhost:8080（可选有默认）
+   **CMD**（永久生效，设完要开新窗口）：
 
+   ```cmd
+   :: 永久生效，设完需新开一个终端
+   setx REGGIE_LOG "D:\chapter10\reggie\app.log"
+   :: 仅当前窗口有效，临时用
+   set REGGIE_LOG=D:\chapter10\reggie\app.log   setx REGGIE_LOG "D:\chapter10\reggie\app.log"
    ```
-      **CMD**（永久生效，设完要开新窗口）：
-   
-      setx REGGIE_LOG "D:\chapter10\reggie\app.log"
-   
-      **CMD**（只对当前窗口生效）：
-   
-      set REGGIE_LOG=D:\chapter10\reggie\app.log
-   
-      **PowerShell**：
-   
-      $env:REGGIE_LOG = "D:\chapter10\reggie\app.log"
+
+   **PowerShell **设置方式（仅当前窗口有效）：
+
+   ```powershell
+   $env:REGGIE_LOG = "D:\chapter10\reggie\app.log"
    ```
+
+   
 
 3. **依赖**：Python 3.12.7 + pytest + pytest-html
 
