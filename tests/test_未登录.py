@@ -1,8 +1,8 @@
 import urllib.request
 import json
 import pytest
+from helpers import base
 
-base = "http://localhost:8080"
 
 def 未登录调GET(路径):
     req = urllib.request.Request(base + 路径 , method="GET")

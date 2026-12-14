@@ -1,8 +1,9 @@
 import urllib.request
 import json
 import re
+import os
 
-base = "http://localhost:8080"
+base = os.environ.get("REGGIE_BASE", "http://localhost:8080")
 
 def 发码_拿会话(路径 , 请求体):
     body = json.dumps(请求体).encode("utf-8")

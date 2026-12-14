@@ -1,8 +1,14 @@
 ## 关于该项目
 
-该项目为对我瑞吉外卖的接口的自动化测试，包含conftest.py、helpers.py、tests文件夹、pytest.ini
+该项目为对我瑞吉外卖的接口的自动化测试，包含conftest.py、helpers.py、tests文件夹、pytest.ini、report.html、README.md
 
-本轮测试共收获9条缺陷，其中P1为3条
+本轮测试共收获10条缺陷，其中P1为3条
+
+- [缺陷报告](docs/缺陷报告.md)（10 条）
+
+产出 10 条接口测试用例，覆盖购物车、分类两个模块。
+
+- [接口用例表](docs/接口用例表.md)（10 条）
 
 使用了pytest、urllib、pytest-html
 
@@ -10,37 +16,40 @@
 
 ## 如何运行
 
-conftest.py文件中”日志 = 读日志(r"D:\chapter10\reggie\app.log")”写死了文件地址，需修改为后端程序文件对应的app.log地址
+1. **起后端**：cd 到 reggie，java -jar target\reggie-1.0-SNAPSHOT.jar --server.port=8080 > app.log 2>&1
 
-启动后端服务
+2.  **配两个环境变量（可跳过，有默认值）**：
 
-cd进入reggie文件夹
+   REGGIE_LOG → app.log 的完整路径
+   REGGIE_BASE → 默认 http://localhost:8080
 
-终端输入
+3. **依赖**：Python 3.12.7 + pytest + pytest-html
 
-java -jar target\reggie-1.0-SNAPSHOT.jar --server.port=8080 > app.log 2>&1
+4. **运行**：根目录敲 pytest，预期 5 passed, 3 xfailed
 
-Python 3.12.7 | packaged by Anaconda
+```
+给个 PowerShell 的写法参考（注意 $env: 不是 export）：
+$env:REGGIE_LOG  = "D:\chapter10\reggie\app.log"
+$env:REGGIE_BASE = "http://localhost:8080"
+```
 
-进入根目录含有conftest.py、helpers.py、tests文件夹、pytest.ini
 
-输入pytest执行测试用例
 
 ## 测了什么
 
-### -8条用例  --- 预期结果： 5 passed 、3 xfailed
+### 8条用例  --- 预期结果： 5 passed 、3 xfailed
 
 （xfail以便标记该错误，此测试函数错误为故意设计跟踪，后续修复后提示错误已修复）
 
-#### -加购物车 - （添加异常价菜品进入购物车）xfailed
+#### 加购物车 - （添加异常价菜品进入购物车）xfailed
 
 对应**缺陷9**：[购物车] 添加购物车未校验菜品存在性与价格，客户端可传入任意 dishId 与金额
 
-#### -加购物车_不存在的菜品应该被拒绝 - （添加不存在的菜品进入购物车）xfailed
+#### 加购物车_不存在的菜品应该被拒绝 - （添加不存在的菜品进入购物车）xfailed
 
 对应**缺陷9**：[购物车] 添加购物车未校验菜品存在性与价格，客户端可传入任意 dishId 与金额
 
-#### -减购物车_购物车为空 - （对着空购物车减菜品）xfailed
+#### 减购物车_购物车为空 - （对着空购物车减菜品）xfailed
 
 对应**缺陷7**：[购物车] 购物车中无此商品时调用减数量接口，返回 HTTP 500
 

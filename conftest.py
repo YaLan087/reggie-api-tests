@@ -1,11 +1,14 @@
 import pytest
 import time
+import os
 from helpers import 发码_拿会话 , 读日志 , 取最新验证码 , 登入 , 带会话GET , 带会话DELETE , 带会话POST
+
+
 
 @pytest.fixture(scope="module")
 def 已登入会话():
     会话id  = 发码_拿会话("/user/sendMsg" , {"phone":"13700006666"})
-    日志 = 读日志(r"D:\chapter10\reggie\app.log")
+    日志 = 读日志(os.environ.get("REGGIE_LOG", r"D:\chapter10\reggie\app.log"))
     time.sleep(0.3)
     验证码 = 取最新验证码(日志)
     状态码 , 响应 = 登入("/user/login" , {"phone":"13700006666" , "code":验证码} , 会话id)
