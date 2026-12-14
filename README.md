@@ -18,17 +18,36 @@
 
 1. **起后端**：cd 到 reggie，java -jar target\reggie-1.0-SNAPSHOT.jar --server.port=8080 > app.log 2>&1
 
-2.  **配两个环境变量（可跳过，有默认值）**：
+2. **配两个环境变量（REGGIE_LOG需自己填写地址，REGGIE_BASE可选填）**：
 
-   REGGIE_LOG → app.log 的完整路径
-   REGGIE_BASE → 默认 http://localhost:8080
+   | 变量          | 是否必须 | 说明                                                   |
+   | ------------- | -------- | ------------------------------------------------------ |
+   | `REGGIE_LOG`  | **必须** | reggie 的 app.log 完整路径。没有默认值，不设会直接报错 |
+   | `REGGIE_BASE` | 可选     | 后端地址，默认 `http://localhost:8080`                 |
+
+   REGGIE_LOG → 需set本机的app.log 的完整路径
+   REGGIE_BASE → 默认 http://localhost:8080（可选有默认）
+
+   ```
+      **CMD**（永久生效，设完要开新窗口）：
+   
+      setx REGGIE_LOG "D:\chapter10\reggie\app.log"
+   
+      **CMD**（只对当前窗口生效）：
+   
+      set REGGIE_LOG=D:\chapter10\reggie\app.log
+   
+      **PowerShell**：
+   
+      $env:REGGIE_LOG = "D:\chapter10\reggie\app.log"
+   ```
 
 3. **依赖**：Python 3.12.7 + pytest + pytest-html
 
 4. **运行**：根目录敲 pytest，预期 5 passed, 3 xfailed
 
 ```
-给个 PowerShell 的写法参考（注意 $env: 不是 export）：
+PowerShell 中的设置方式：
 $env:REGGIE_LOG  = "D:\chapter10\reggie\app.log"
 $env:REGGIE_BASE = "http://localhost:8080"
 ```
