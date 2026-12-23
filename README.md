@@ -102,3 +102,42 @@ $env:REGGIE_BASE = "http://localhost:8080"
 
 减购物车_购物车为空 - （对着空购物车减菜品）xfailed
 
+```cmd
+在项目代码shoppingCartController：96行前加入对CartServiceOne的判空if语句
+添加判空语句后，“减购物车_购物车为空”的测试用例从原本xfailed变为xpass。8条自动化用例从原本
+================================================= test session starts =================================================
+platform win32 -- Python 3.12.7, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\YaLan\Desktop\地图\软件测试学习\瑞吉外卖接口自动化
+configfile: pytest.ini
+testpaths: tests
+plugins: html-4.2.0, metadata-3.1.1, anyio-4.2.0
+collected 8 items
+
+tests\test_未登录.py .                                                                                           [ 12%]
+tests\test_购物车.py ...xx.x                                                                                     [100%]
+
+============================================ 5 passed, 3 xfailed in 2.02s =============================================
+```
+
+变为
+
+```cmd
+================================================= test session starts =================================================
+platform win32 -- Python 3.12.7, pytest-9.0.3, pluggy-1.6.0
+rootdir: C:\Users\YaLan\Desktop\地图\软件测试学习\瑞吉外卖接口自动化
+configfile: pytest.ini
+testpaths: tests
+plugins: html-4.2.0, metadata-3.1.1, anyio-4.2.0
+collected 8 items
+
+tests\test_未登录.py .                                                                                           [ 12%]
+tests\test_购物车.py ...xx.F                                                                                     [100%]
+
+====================================================== FAILURES =======================================================
+___________________________________________________ test_减购物车_购物车为空 ___________________________________________________
+[XPASS(strict)] 缺陷7:空车减菜返回 500
+=============================================== short test summary info ===============================================
+FAILED tests/test_购物车.py::test_减购物车_购物车为空 - [XPASS(strict)] 缺陷7:空车减菜返回 500
+======================================= 1 failed, 5 passed, 2 xfailed in 2.05s ========================================
+```
+
