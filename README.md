@@ -141,3 +141,55 @@ FAILED tests/test_购物车.py::test_减购物车_购物车为空 - [XPASS(stric
 ======================================= 1 failed, 5 passed, 2 xfailed in 2.05s ========================================
 ```
 
+**「怎么单独跑一条测试」**
+
+指定电脑中带pytest的python版本，-m 运行pytest模块，后输入运行的详细测试用例地址即可单独运行。
+
+```
+例：
+D:\anaconda3\python.exe -m pytest "tests/test_购物车.py::test_减购物车" -v
+```
+
+实际输出结果：
+
+```cmd
+瑞吉外卖接口自动化>D:\anaconda3\python.exe -m pytest "tests/test_购物车.py::test_减购物车" -v
+================================================= test session starts =================================================
+platform win32 -- Python 3.12.7, pytest-9.0.3, pluggy-1.6.0 -- D:\anaconda3\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.0.3', 'pluggy': '1.6.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1', 'anyio': '4.2.0'}}
+rootdir: C:\Users\YaLan\Desktop\地图\软件测试学习\瑞吉外卖接口自动化
+configfile: pytest.ini
+plugins: html-4.2.0, metadata-3.1.1, anyio-4.2.0
+collected 1 item
+
+tests/test_购物车.py::test_减购物车 PASSED                                                                       [100%]
+
+================================================== 1 passed in 1.67s ==================================================
+```
+
+（由于它没有依赖别的用例给它留数据——已登入会话 + 干净购物车 这两个 fixture 自己把登录和清空购物车做了，所以任何一条单拎出来都能跑）
+
+```cmd
+-k进行子串匹配，会获取带有“减购物车”字符串的测试
+
+D:\anaconda3\python.exe -m pytest -k "减购物车" -v
+
+输出：
+接口自动化>D:\anaconda3\python.exe -m pytest -k "减购物车" -v
+================================================= test session starts =================================================
+platform win32 -- Python 3.12.7, pytest-9.0.3, pluggy-1.6.0 -- D:\anaconda3\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.7', 'Platform': 'Windows-11-10.0.26300-SP0', 'Packages': {'pytest': '9.0.3', 'pluggy': '1.6.0'}, 'Plugins': {'html': '4.2.0', 'metadata': '3.1.1', 'anyio': '4.2.0'}}
+rootdir: C:\Users\YaLan\Desktop\地图\软件测试学习\瑞吉外卖接口自动化
+configfile: pytest.ini
+testpaths: tests
+plugins: html-4.2.0, metadata-3.1.1, anyio-4.2.0
+collected 8 items / 6 deselected / 2 selected
+
+tests/test_购物车.py::test_减购物车 PASSED                                                                       [ 50%]
+tests/test_购物车.py::test_减购物车_购物车为空 XFAIL (缺陷7:空车减菜返回 500)                                    [100%]
+
+===================================== 1 passed, 6 deselected, 1 xfailed in 0.81s ======================================
+```
+
